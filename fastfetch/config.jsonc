@@ -1,10 +1,12 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
-    "logo": {
-        "type": "file-raw",
-        "source": "~/.config/fastfetch/mountains/*.txt",
+        "logo": {
+        "type": "iterm",
+        "source": "/path/to/fastfetch-assets/current.jpg",
+        "width": 60,
         "padding": { "top": 1, "left": 2, "right": 3 },
     },
+
     "display": {
         "percent": {
             "type": 3,
@@ -49,6 +51,11 @@
         },
         "datetime",
         "break",
-        "colors"
+        "colors",
+        {
+            "type": "command",
+            "key": " ",
+            "text": "/path/to/fastfetch-assets/logo-caption.sh"
+        }
     ],
 }

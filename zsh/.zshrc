@@ -37,10 +37,22 @@ export EZA_COLORS="reset"
 alias ll="eza -l --icons=auto --git --group-directories-first"
 alias la="eza -la --icons=auto --git --group-directories-first"
 alias lt="eza --tree --level=2 --icons=auto --group-directories-first"
-alias clear="clear && fastfetch"
+[[ $TERM_PROGRAM == iTerm.app ]] && alias clear="clear && fastfetch"
 alias top="btop"
-alias lg="lazygit"
 alias mindustry="cd /path/to/mindustry && /opt/homebrew/opt/openjdk@17/bin/java -XstartOnFirstThread -jar Mindustry.jar"
+
+# Aeolus
+# Root of the worktree you're in (= the branch you're on), else the main checkout.
+vcuroot() { git rev-parse --show-toplevel 2>/dev/null || echo /path/to/project; }
+alias vcu="ssh -t vcu tmux new -As main"
+vcubuild()  { local r=$(vcuroot); cmake -S "$r" -B "$r/build" && cmake --build "$r/build"; }
+vcutest()   { vcubuild && (cd "$(vcuroot)/build" && ctest); }
+vcuflash()  { "$(vcuroot)/scripts/vcuflash.sh" "$@"; }
+vcuserial() {
+  local s="$(vcuroot)/scripts/serial.sh"
+  [ -x "$s" ] || s=/path/to/project/scripts/serial.sh
+  "$s" "$@"
+}
 
 # Smart ls: tree for small folders, horizontal grid for big ones
 unalias ls 2>/dev/null
@@ -113,7 +125,7 @@ _uv_auto_venv
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
-fastfetch
+[[ $TERM_PROGRAM == iTerm.app ]] && fastfetch
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
