@@ -238,7 +238,7 @@
             "font_weight": null
           },
           "function": {
-            "color": "#316609FF",
+            "color": "#348000FF",
             "font_style": null,
             "font_weight": null
           },
@@ -343,7 +343,7 @@
             "font_weight": null
           },
           "string": {
-            "color": "#5C960FFF",
+            "color": "#5DB00EFF",
             "font_style": null,
             "font_weight": null
           },
@@ -398,7 +398,7 @@
             "font_weight": null
           },
           "variable.special": {
-            "color": "#ad6e25ff",
+            "color": "#852DEBFF",
             "font_style": null,
             "font_weight": null
           },

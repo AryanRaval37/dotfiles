@@ -15,6 +15,9 @@
   {
     "context": "vim_mode == normal && !menu",
     "bindings": {
+      // Lean goal / expected type at the cursor, anywhere (zed-lean-lsp proxy)
+      "space k": "editor::ShowSignatureHelp",
+
       // Save / quit
       "space w": "workspace::Save",
       "space q": "pane::CloseActiveItem",
@@ -32,7 +35,7 @@
 
       // Files / search (:Files, :Rg)
       "space f": "file_finder::Toggle",
-      "space r g": "pane::DeploySearch",
+      "space shift-f": "pane::DeploySearch",
 
       // Git (fugitive-style)
       "space g s": "git_panel::ToggleFocus",
@@ -48,6 +51,14 @@
       "space shift-t": "terminal_panel::Toggle",   // was <leader>t in VS Code; moved so it doesn't clash with <leader>tn/tc/to
       "space s": "pane::SplitRight",
 
+      // Agent: a = open+focus panel, i = new Ask thread, m = new Manual thread
+      "space a": "agent::ToggleFocus",
+      "space i": ["agent::NewExternalAgentThread", { "agent": "claude-ask" }],
+      "space m": ["agent::NewExternalAgentThread", { "agent": "claude-manual" }],
+
+      // code-runner replacement: save + run current file (see tasks.json)
+      "space r": ["action::Sequence", ["workspace::Save", ["task::Spawn", { "task_name": "Run current file" }]]],
+
       // Sneak (vim.sneak)
       "s": "vim::PushSneak",
       "shift-s": "vim::PushSneakBackward"
@@ -59,7 +70,12 @@
     "context": "vim_mode == visual && !menu",
     "bindings": {
       "space /": "editor::ToggleComments",
-      "space c": "editor::ToggleComments"
+      "space c": "editor::ToggleComments",
+
+      // Agent: a = selection -> current thread, i/m = new Ask/Manual thread + selection
+      "space a": "agent::AddSelectionToThread",
+      "space i": ["action::Sequence", [["agent::NewExternalAgentThread", { "agent": "claude-ask" }], "agent::AddSelectionToThread"]],
+      "space m": ["action::Sequence", [["agent::NewExternalAgentThread", { "agent": "claude-manual" }], "agent::AddSelectionToThread"]]
     }
   },
 
@@ -74,12 +90,16 @@
     }
   },
 
-  // --- Editor-wide ---
+
+  // --- Agent panel (normal mode, after esc): the agent leader keys refocus the editor
+  // you came from, then close the panel (right dock, per "agent.dock" in settings).
+  // Must stay below the normal-mode block above: same tree level, so the later binding wins.
   {
-    "context": "Editor",
+    "context": "AgentPanel > vim_mode == normal",
     "bindings": {
-      // code-runner replacement: save + run current file (see tasks.json)
-      "cmd-shift-r": ["action::Sequence", ["workspace::Save", ["task::Spawn", { "task_name": "Run current file" }]]]
+      "space a": ["action::Sequence", ["agent::ToggleFocus", "workspace::ToggleRightDock"]],
+      "space i": ["action::Sequence", ["agent::ToggleFocus", "workspace::ToggleRightDock"]],
+      "space m": ["action::Sequence", ["agent::ToggleFocus", "workspace::ToggleRightDock"]]
     }
   }
 ]

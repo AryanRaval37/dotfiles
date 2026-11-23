@@ -1,0 +1,12 @@
+// ! critical bug here
+//! rust inner doc
+// ? why does this work
+// // let x = old_code();
+////old_code();
+// TODO: fix this
+// todo fix lowercase
+# note python style
+// Note: capital
+// nothing special
+// todos are not a tag
+# !important python

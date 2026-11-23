@@ -13,10 +13,23 @@
     "html": true, "jetbrains-themes": true, "rainbow-csv": true, "toml": true
   },
 
+    // Lean: proxy that shows the goal in the signature-help popup at the cursor and in hovers
+    // (remove this block to use plain `lake serve`)
+    "auto_signature_help": true, // makes that popup follow the cursor (applies to all languages)
+    "lsp": {
+      "lean4-lsp": {
+        "binary": {
+          "path": "/path/to/python3",
+          "arguments": ["/path/to/zed-lean-lsp/proxy.py"]
+        }
+      }
+    },
+
+  "show_edit_predictions": false,
   "autosave": "on_focus_change",
   "languages": {
     "Rust": {
-      "show_edit_predictions": false
+      "show_edit_predictions": true
     }
   },
   "vertical_scroll_margin": 8,
@@ -34,22 +47,17 @@
   "collaboration_panel": {
     "dock": "left"
   },
-  "agent": {
-    "default_profile": "write",
-    "default_model": {
-      "provider": "zed.dev",
-      "model": "gpt-6-luna",
-      "enable_thinking": true,
-      "effort": "medium"
-    },
-    "dock": "right",
-    "favorite_models": [],
-    "model_parameters": []
-  },
-  "git_panel": {
+   "git_panel": {
     "dock": "left"
   },
-  "icon_theme": "Zed (Default)",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "cursor_animation": {
+      "enabled": false
+  },
   "vim_mode": true,
   // Better-comments colours (from VS Code better-comments.tags), used by
   // the better-comments extension (zed/better-comments). Applies to every theme.
@@ -107,8 +115,29 @@
   ],
   "soft_wrap": "none",
   "agent_servers": {
-    "github-copilot-cli": {
+    "claude-acp": {
+      "default_config_options": {
+        "mode": "plan",
+        "ultracode": false,
+        "effort": "high",
+        "fast": true
+      },
       "type": "registry"
+    },
+    "claude-ask": {
+      "type": "custom",
+      "command": "/opt/homebrew/bin/node",
+      "args": ["/path/to/zed-claude-code-acp/dist/index.js"],
+      "env": { "CLAUDE_ACP_PROFILE": "ask" },
+      "default_config_options": { "agent": "default",
+                                  "effort": "low", "fast": false }
+    },
+    "claude-manual": {
+      "type": "custom",
+      "command": "/opt/homebrew/bin/node",
+      "args": ["/path/to/zed-claude-code-acp/dist/index.js"],
+      "env": { "CLAUDE_ACP_PROFILE": "manual" },
+      "default_mode": "default"
     }
   },
   "ui_font_size": 16,

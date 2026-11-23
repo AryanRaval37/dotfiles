@@ -1,0 +1,90 @@
+diff --git a/src/session-profile.ts b/src/session-profile.ts
+new file mode 100644
+index 0000000..56684eb
+--- /dev/null
++++ b/src/session-profile.ts
+@@ -0,0 +1,41 @@
++import type { Options } from "@anthropic-ai/claude-agent-sdk";
++
++/**
++ * Lean session profiles picked by `CLAUDE_ACP_PROFILE` in the launching
++ * client's environment (e.g. a Zed `agent_servers` entry). Zed cannot send
++ * `_meta.claudeCode.options`, so a profile stands in for it: the options go
++ * through the same path and a client's own `_meta` options still win.
++ *
++ * `settingSources: []` skips CLAUDE.md files and settings.json (hooks,
++ * permission rules, settings `env`) for the Claude Code process.
++ */
++const PROFILES: Record<string, Options> = {
++  ask: {
++    systemPrompt: [
++      "You answer questions about code the user quotes from their editor.",
++      "Answer directly and briefly. Quote only the lines you refer to.",
++      "Do not edit files or propose large rewrites unless asked.",
++      "Read another file only when the quoted code cannot answer the question.",
++    ].join("\n"),
++    settingSources: [],
++    tools: ["Read"],
++    promptSuggestions: false,
++  },
++  manual: {
++    systemPrompt: [
++      "You help a developer who wants to stay in control and learn.",
++      "Implement only the function, block or stub the user quotes or names. Do not touch any other code.",
++      "Match the surrounding style. Do not add dependencies, tests, refactors or extra features.",
++      "If the request is ambiguous, ask one short question instead of guessing.",
++      "After the edit, explain in two or three sentences what you wrote and why.",
++    ].join("\n"),
++    settingSources: [],
++    tools: ["Read", "Grep", "Edit"],
++    promptSuggestions: false,
++  },
++};
++
++/** The options of the profile named by `CLAUDE_ACP_PROFILE`, or none. */
++export function profileOptions(env: Record<string, string | undefined> = process.env): Options {
++  return PROFILES[env.CLAUDE_ACP_PROFILE ?? ""] ?? {};
++}
+diff --git a/src/v1/acp-agent.ts b/src/v1/acp-agent.ts
+index b69f071..5d2c143 100644
+--- a/src/v1/acp-agent.ts
++++ b/src/v1/acp-agent.ts
+@@ -100,6 +100,7 @@ import {
+ import { checklistPlanUpdate, resetPlanUpdates, type SubagentChecklists } from "../plans.js";
+ import { PromptSuggestions } from "../prompt-suggestions.js";
+ import { savedSessionStatus, SESSION_STATUS_CAPABILITY } from "../session-status.js";
++import { profileOptions } from "../session-profile.js";
+ import {
+   applyInitialConfigOptions,
+   initialConfigOptions,
+@@ -10035,7 +10036,10 @@ export class ClaudeAcpAgent {
+         { allowBypass, allowAuto },
+       );
+ 
+-    const userProvidedOptions = sessionMeta?.claudeCode?.options;
++    const userProvidedOptions: Options = {
++      ...profileOptions(),
++      ...sessionMeta?.claudeCode?.options,
++    };
+     const forwardSubagentText = this.forwardsSubagentText(params._meta);
+ 
+     // Configure thinking behavior from environment variables
+diff --git a/src/v2/setup.ts b/src/v2/setup.ts
+index d9cd576..2f8319d 100644
+--- a/src/v2/setup.ts
++++ b/src/v2/setup.ts
+@@ -29,12 +29,13 @@ import {
+   withCurrentModelInfo,
+ } from "../session-model.js";
+ import type { SettingsManager } from "../settings.js";
++import { profileOptions } from "../session-profile.js";
+ import type { SetupParams } from "./restarts.js";
+ import type { V2Session } from "./session.js";
+ 
+ /** The SDK options a client passes in `_meta.claudeCode.options`. */
+ export function clientOptions(meta: unknown): Options | undefined {
+-  return (meta as NewSessionMeta | undefined)?.claudeCode?.options;
++  return { ...profileOptions(), ...(meta as NewSessionMeta | undefined)?.claudeCode?.options };
+ }
+ 
+ /** The core's hooks, after the client's own hooks of the same event. */
