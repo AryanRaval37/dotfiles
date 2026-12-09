@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "omlx",
+  "defaultModel": "Qwen4-35B-A3B-oQ3e-mtp",
+  "lastChangelogVersion": "1.8.0",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-clear"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-plan-and-permissions\",\"scope\":\"user\"}": "0.1.0"
+  }
+}

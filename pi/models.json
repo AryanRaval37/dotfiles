@@ -1,0 +1,44 @@
+{
+  "providers": {
+    "omlx": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "YOUR_OMLX_API_KEY",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "Qwen4-35B-A3B-oQ3e-mtp",
+          "name": "Qwen4 35B A3B (oMLX)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 65536,
+          "maxTokens": 8192,
+          "samplingParamsByThinkingLevel": {
+            "off": {
+              "reasoning_effort": "none"
+            },
+            "minimal": {
+              "thinking_budget": 256
+            },
+            "low": {
+              "thinking_budget": 1024
+            },
+            "medium": {
+              "thinking_budget": 4096
+            },
+            "high": {}
+          }
+        }
+      ]
+    }
+  }
+}

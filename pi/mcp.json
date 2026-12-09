@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "google-services": {
+      "command": "~/.local/bin/pi-google-services",
+      "args": [
+        "serve"
+      ]
+    }
+  }
+}
