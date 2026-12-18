@@ -38,6 +38,12 @@ alias ll="eza -l --icons=auto --git --group-directories-first"
 alias la="eza -la --icons=auto --git --group-directories-first"
 alias lt="eza --tree --level=2 --icons=auto --group-directories-first"
 [[ $TERM_PROGRAM == iTerm.app ]] && alias clear="clear && fastfetch"
+# Rex: PNG logo (kitty graphics), only in a tab that has a single pane
+rexfetch() {
+  [[ $(rex block ls --json 2>/dev/null | jq --arg b "$REX_BLOCK" '.blocks as $a | ($a[] | select(.block_id == $b).window_id) as $w | [$a[] | select(.window_id == $w)] | length') == 1 ]] &&
+    fastfetch --logo-type kitty-direct --logo /path/to/fastfetch-assets/current.png
+}
+[[ $TERM_PROGRAM == rex ]] && alias clear="clear && rexfetch"
 alias top="btop"
 alias mindustry="cd /path/to/mindustry && /opt/homebrew/opt/openjdk@17/bin/java -XstartOnFirstThread -jar Mindustry.jar"
 
@@ -126,6 +132,14 @@ eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
 [[ $TERM_PROGRAM == iTerm.app ]] && fastfetch
+# skip tabs opened from the CLI (agents): they start at 80x24 and resize later; tabs opened in the app start at full size
+[[ $TERM_PROGRAM == rex && "$LINES $COLUMNS" != "24 80" ]] && rexfetch
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end

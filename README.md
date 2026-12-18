@@ -4,7 +4,7 @@ There are definitely many other things I have messed with before but this is stu
 - [X] Switched completely to Zed from vscode
 - [X] Using Zen browser for a while now - its much better than safari or chrome
     - Too resource hungry and gets hot while playing video
-    - Find better alternative
+    - Find better alternative, currently safari for watching videos
 - [X] Vorssaint Menu bar app
 - [X] Blip is my primary way to share files between phone and laptop
 - [X] Modified Zed claude acp with ask mode and write mode - should not require claude cli now but I might switch back.
@@ -14,3 +14,4 @@ There are definitely many other things I have messed with before but this is stu
 - [X] PI Coding agent with a local model
     - [X] GLM-OCR for image to latex
     - [X] Qwen4-35B-A3B-oQ3e-mtp at a crazy 60tk/s for god knows what
+- [X] Switched to Rex instead of iterm

@@ -1,0 +1,2 @@
+-- Migrated from iTerm2 (com.googlecode.iterm2.plist): no custom key bindings found.
+-- cmd+k keeps Rex's default (session picker), by choice.
